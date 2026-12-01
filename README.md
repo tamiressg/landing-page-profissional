@@ -2,10 +2,10 @@
 
 Página profissional de Técnico em Informática, feita com React + Vite.
 
-- **Página publicada:** COLE AQUI O LINK DA VERCEL
+- **Página publicada:** https://landing-page-profissional-blond.vercel.app
 - **Print da página:**
 
-![Print da landing page](public/print.png)
+![Print da landing page profissional](public/print.png)
 
 ## Como rodar
 
