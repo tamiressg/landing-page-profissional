@@ -1,0 +1,90 @@
+:root {
+ --fundo: #f7f5fb;
+--fundo-alt: #ebe6f5;
+--tinta: #2a1b4d;
+--tinta-suave: #54486f;
+--destaque: #6d3fc0;
+--destaque-escuro: #54309a;
+--borda: #c9d5e4;
+--branco: #ffffff;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--tinta);
+  background: var(--fundo);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
+a { color: var(--destaque); }
+a:focus-visible, .botao:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+
+.container { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+.texto-estreito { max-width: 42rem; }
+
+/* Cabeçalho */
+.cabecalho { position: sticky; top: 0; z-index: 10; background: var(--tinta); color: var(--branco); }
+.cabecalho-interno { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; padding-block: 0.75rem; }
+.logo { color: var(--branco); font-weight: 700; text-decoration: none; }
+.menu { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.menu a { color: #d7e3f3; text-decoration: none; font-size: 0.95rem; }
+.menu a:hover { color: var(--branco); text-decoration: underline; }
+.cabecalho a:focus-visible { outline-color: var(--branco); }
+
+/* Seções */
+.secao { padding-block: 4rem; }
+.secao-alt { background: var(--fundo-alt); }
+h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.2; margin-bottom: 1.5rem; }
+h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+
+/* Início */
+.inicio { padding-block: 4rem; }
+.inicio-grade { display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 48rem) { .inicio-grade { grid-template-columns: 1.3fr 1fr; } }
+h1 { font-size: clamp(2.2rem, 7vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; }
+.titulo-prof { margin-top: 0.75rem; font-size: 1.25rem; font-weight: 600; color: var(--destaque); }
+.frase { margin-top: 1rem; max-width: 34rem; color: var(--tinta-suave); font-size: 1.1rem; }
+.foto { width: 100%; max-width: 22rem; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 6px solid var(--destaque); justify-self: center; }
+
+/* Botões */
+.botoes { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.botao { display: inline-block; padding: 0.75rem 1.4rem; background: var(--destaque); color: var(--branco); border: 2px solid var(--destaque); border-radius: 0.4rem; font-weight: 600; text-decoration: none; }
+.botao:hover { background: var(--destaque-escuro); border-color: var(--destaque-escuro); }
+.botao-claro { background: transparent; color: var(--destaque); }
+.botao-claro:hover { background: var(--destaque); color: var(--branco); }
+.botao-pequeno { padding: 0.45rem 0.9rem; font-size: 0.9rem; }
+
+/* Grades e cartões */
+.grade { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.grade-projetos { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.cartao { background: var(--branco); border: 1px solid var(--borda); border-radius: 0.6rem; padding: 1.25rem; }
+.cartao p { color: var(--tinta-suave); }
+
+.etiquetas { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+.etiquetas li { background: var(--fundo-alt); border-radius: 999px; padding: 0.15rem 0.75rem; font-size: 0.85rem; }
+
+/* Projetos */
+.projeto { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.projeto img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.projeto-corpo { padding: 1.25rem; display: flex; flex-direction: column; flex: 1; }
+.projeto-corpo .botoes { margin-top: auto; padding-top: 1rem; }
+
+/* Linha do tempo */
+.linha-tempo { border-left: 3px solid var(--destaque); padding-left: 1.5rem; display: grid; gap: 1.75rem; }
+.linha-tempo li { position: relative; }
+.linha-tempo li::before { content: ""; position: absolute; left: calc(-1.5rem - 9px); top: 0.35rem; width: 15px; height: 15px; border-radius: 50%; background: var(--destaque); border: 3px solid var(--fundo); }
+.periodo { font-weight: 700; color: var(--destaque); font-size: 0.9rem; }
+
+/* Contato e rodapé */
+.lista-contato { display: grid; gap: 0.75rem; font-size: 1.1rem; }
+.rodape { background: var(--tinta); color: #d7e3f3; text-align: center; padding: 1.5rem 1rem; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
